@@ -1,0 +1,8 @@
+*
+!*.py
+!*.ps1
+!*.cmd
+!README.md
+!.gitignore
+!sub.txt
+!report.csv

@@ -1,0 +1,218 @@
+import concurrent.futures as cf
+import csv
+import datetime
+import hashlib
+import html
+import json
+import os
+import random
+import re
+import statistics
+import subprocess as sp
+import sys
+import tempfile
+import urllib.parse as url
+from pathlib import Path
+
+import probe
+import profiles
+
+ROOT = Path(__file__).resolve().parent
+INDEX = "https://mehdirzfx.github.io/v2ray-sub/"
+HOSTS = set(
+    "mehdirzfx.github.io raw.githubusercontent.com github.com cdn.jsdelivr.net gh-proxy.com proxypool.link shadowmere.xyz v2.alicivil.workers.dev 66.42.50.118".split()
+)
+
+
+def network():
+    script = """$r=Get-NetRoute -DestinationPrefix '0.0.0.0/0' | Sort-Object {$_.RouteMetric+$_.InterfaceMetric} | Select-Object -First 1
+ $ip=Get-NetIPAddress -InterfaceIndex $r.InterfaceIndex -AddressFamily IPv4 | Where-Object AddressState -eq Preferred | Select-Object -First 1
+ [Console]::OutputEncoding=[Text.Encoding]::UTF8
+ @($r.InterfaceAlias,$ip.IPAddress)|ConvertTo-Json -Compress"""
+    return json.loads(
+        sp.check_output(
+            ["powershell.exe", "-NoProfile", "-Command", script], encoding="utf-8-sig"
+        )
+    )
+
+
+def download(link, dest):
+    if link.startswith("https://github.com/") and "/raw/refs/" in link:
+        link = link.replace(
+            "https://github.com/", "https://raw.githubusercontent.com/"
+        ).replace("/raw/refs/", "/refs/")
+    a = url.urlsplit(link)
+    if (
+        a.hostname not in HOSTS
+        or a.username
+        or (a.scheme != "https" and link != "http://66.42.50.118:12580/clash/proxies")
+    ):
+        return False
+    for source in [local_ip, None]:
+        cmd = [
+            "curl.exe",
+            "-q",
+            "-fs",
+            "--connect-timeout",
+            "9",
+            "--max-time",
+            "120",
+            "--max-filesize",
+            "120000000",
+            "-o",
+            str(dest),
+            "-w",
+            "%{http_code}",
+        ]
+        if source:
+            cmd += ["--interface", source]
+        r = sp.run(cmd + ["--", link], stdout=sp.PIPE)
+        if (
+            not r.returncode
+            and r.stdout == b"200"
+            and dest.exists()
+            and dest.stat().st_size
+        ):
+            return True
+        dest.unlink(missing_ok=True)
+    return False
+
+
+def collect():
+    f = Path("index")
+    if not download(INDEX, f):
+        raise RuntimeError("Index download failed")
+    s = f.read_text(encoding="utf8")
+    links = list(
+        dict.fromkeys(
+            html.unescape(x)
+            for block in re.findall("<pre[^>]*><code[^>]*>(.*?)</code>", s, re.S)
+            for x in re.findall(r'https?://[^\s<>"]+', block)
+        )
+    )
+    if not links:
+        raise RuntimeError("No sources")
+    Path("raw").mkdir()
+    print("Sources", len(links))
+    with cf.ThreadPoolExecutor(12) as pool:
+        count = sum(
+            pool.map(
+                lambda pair: download(pair[1], Path("raw", str(pair[0]))),
+                enumerate(links),
+            )
+        )
+    print("Downloaded", count)
+    if count < 0.9 * len(links):
+        raise RuntimeError("Coverage below 90%")
+    return profiles.extract()
+
+
+def test(items):
+    hosts = set(map(profiles.host, items))
+    with cf.ThreadPoolExecutor(30) as pool:
+        probe.ips = dict(zip(hosts, pool.map(profiles.resolve, hosts)))
+    probe.L = [o for o in items if probe.ips[profiles.host(o)]]
+    B = list(range(len(probe.L)))
+    random.shuffle(B)
+    print("Testing", len(B), "via", probe.interface)
+    rounds = []
+    for n, size in enumerate([80, 18, 7, 7, 7, 7]):
+        r = {}
+        for j in range(0, len(B), size):
+            r.update(probe.batch(B[j : j + size], n))
+            print(
+                "Round", n, "tested", len(r), "passed", sum(v > 0 for v in r.values())
+            )
+        B = [i for i in B if r[i] > 0]
+        rounds.append(r)
+        if not B:
+            raise RuntimeError("No verified profiles, retaining last output")
+    return [(probe.L[i], rounds[0][i], [r[i] for r in rounds[1:]]) for i in B]
+
+
+def save(rows, dest):
+    links = []
+    report = []
+    for o, ping, rates in sorted(rows, key=lambda row: -statistics.mean(row[2])):
+        if len(rates) != 5 or min(rates) <= 0 or ping <= 0:
+            continue
+        mean = statistics.mean(rates)
+        label = f"{len(links) + 1:02d}-{o['type']}-{mean:.2f}Mbps"
+        uri = profiles.uri(o, label)
+        try:
+            if profiles.parse(uri) != o:
+                continue
+        except Exception:
+            continue
+        links.append(uri)
+        report.append(
+            [
+                label,
+                ping,
+                *rates,
+                round(mean, 3),
+                "N/A"
+                if o["type"] == "wireguard"
+                else "Disabled"
+                if o["tls"]["insecure"]
+                else "Enabled",
+            ]
+        )
+    if not links:
+        raise RuntimeError("No exportable profiles")
+    with open("report.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(
+            [
+                "Profile",
+                "URL Test ms",
+                "Cloudflare 1 Mbps",
+                "Google 1 Mbps",
+                "Cloudflare 2 Mbps",
+                "Google 2 Mbps",
+                "Cloudflare 3 Mbps",
+                "Mean Mbps",
+                "TLS certificate verification",
+            ]
+        )
+        w.writerows(report)
+    Path("sub.txt").write_text("\n".join(links) + "\n", encoding="utf8", newline="\n")
+    for name in ["report.csv", "sub.txt"]:
+        os.replace(name, dest / name)
+    print("Saved", len(links))
+
+
+def publish():
+    def git(*args):
+        return sp.run(["git", *args], cwd=ROOT, check=True)
+
+    git("add", "--", "sub.txt", "report.csv")
+    if sp.run(
+        ["git", "diff", "--cached", "--quiet", "--", "sub.txt", "report.csv"], cwd=ROOT
+    ).returncode:
+        git("commit", "-m", "Refresh verified profiles", "--", "sub.txt", "report.csv")
+    git("push", "origin", "main")
+
+
+if __name__ == "__main__":
+    import msvcrt
+
+    lock = open(ROOT / ".run.lock", "a+b")
+    msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+    if (
+        hashlib.sha256((ROOT / "sing-box.exe").read_bytes()).hexdigest()
+        != "3b05bed4dcbfcaf2cea3de786486d8bcc0354582b104a31db67c3a7c27ff9b2c"
+    ):
+        raise RuntimeError("Check sing-box binary")
+    probe.interface, local_ip = network()
+    if not probe.interface or not local_ip:
+        raise RuntimeError("No active network")
+    print(datetime.datetime.now().isoformat())
+    with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+        os.chdir(folder)
+        try:
+            save(test(collect()), ROOT)
+        finally:
+            os.chdir(ROOT)
+    if "--publish" in sys.argv:
+        publish()
