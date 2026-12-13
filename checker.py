@@ -130,6 +130,24 @@ def test(items):
     return [(probe.L[i], rounds[0][i], [r[i] for r in rounds[1:]]) for i in B]
 
 
+def previous(dest):
+    file = dest / "sub.txt"
+    if not file.exists():
+        return []
+    return file.read_text(encoding="utf8").splitlines()
+
+
+def include_previous(items, dest):
+    unique = {json.dumps(o, sort_keys=True): o for o in items}
+    for line in previous(dest):
+        try:
+            o = profiles.parse(line)
+        except Exception:
+            continue
+        unique[json.dumps(o, sort_keys=True)] = o
+    return list(unique.values())
+
+
 def save(rows, dest):
     links = []
     report = []
@@ -160,6 +178,25 @@ def save(rows, dest):
         )
     if not links:
         raise RuntimeError("No exportable profiles")
+    stamp = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+    for row in report:
+        row.extend([stamp, "Verified"])
+    old = {}
+    if (dest / "report.csv").exists():
+        with (dest / "report.csv").open(newline="", encoding="utf8") as f:
+            old = {r[0]: r for r in list(csv.reader(f))[1:] if r}
+    seen = {line.partition("#")[0] for line in links}
+    for line in previous(dest):
+        body, _, name = line.partition("#")
+        if not body or body in seen:
+            continue
+        seen.add(body)
+        label = "Previous-" + name.removeprefix("Previous-")
+        links.append(body + "#" + label)
+        prior = old.get(name, [name] + [""] * 8)
+        report.append(
+            [label, *prior[1:9], prior[9] if len(prior) > 9 else "", "Not reverified"]
+        )
     with open("report.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(
@@ -173,6 +210,8 @@ def save(rows, dest):
                 "Cloudflare 3 Mbps",
                 "Mean Mbps",
                 "TLS certificate verification",
+                "Last verified",
+                "Status",
             ]
         )
         w.writerows(report)
@@ -211,7 +250,7 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory(dir=ROOT) as folder:
         os.chdir(folder)
         try:
-            save(test(collect()), ROOT)
+            save(test(include_previous(collect(), ROOT)), ROOT)
         finally:
             os.chdir(ROOT)
     if "--publish" in sys.argv:

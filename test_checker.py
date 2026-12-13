@@ -33,5 +33,15 @@ class Checks(unittest.TestCase):
                     checker.save([(rows[0], 123, [1, 1, 1, 1, 0])], folder)
                 checker.save([(rows[0], 123, [1, 1, 1, 1, 1])], folder)
                 self.assertEqual(len((folder / "sub.txt").read_text().splitlines()), 1)
+                checker.save([(rows[1], 100, [2] * 5)], folder)
+                self.assertEqual(len(checker.include_previous(rows, folder)), 2)
+                for _ in range(2):
+                    checker.save([(rows[1], 110, [3] * 5)], folder)
+                    lines = (folder / "sub.txt").read_text().splitlines()
+                    self.assertEqual(len(lines), 2)
+                    self.assertEqual(lines[1].count("Previous-"), 1)
+                    self.assertIn("Not reverified", (folder / "report.csv").read_text())
+                checker.save([(v, 123, [1] * 5) for v in rows], folder)
+                self.assertNotIn("Previous-", (folder / "sub.txt").read_text())
             finally:
                 os.chdir(before)
