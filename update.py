@@ -26,7 +26,7 @@ def update(publish=False):
             git(
                 "commit",
                 "-m",
-                "Refresh verified subscriptions and public MASQUE measurements",
+                "更新两组测量记录",
                 "--",
                 *files,
             )

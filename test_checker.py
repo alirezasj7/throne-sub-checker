@@ -40,7 +40,7 @@ class Checks(unittest.TestCase):
                     lines = (folder / "sub.txt").read_text().splitlines()
                     self.assertEqual(len(lines), 2)
                     self.assertEqual(lines[1].count("Previous-"), 1)
-                    self.assertIn("Not reverified", (folder / "report.csv").read_text())
+                    self.assertIn("未复核", (folder / "report.csv").read_text(encoding="utf8"))
                 checker.save([(v, 123, [1] * 5) for v in rows], folder)
                 self.assertNotIn("Previous-", (folder / "sub.txt").read_text())
             finally:

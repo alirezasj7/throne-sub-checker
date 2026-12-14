@@ -171,16 +171,16 @@ def save(rows, dest):
                 round(mean, 3),
                 "N/A"
                 if o["type"] == "wireguard"
-                else "Disabled"
+                else "关闭"
                 if o["tls"]["insecure"]
-                else "Enabled",
+                else "开启",
             ]
         )
     if not links:
         raise RuntimeError("No exportable profiles")
     stamp = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
     for row in report:
-        row.extend([stamp, "Verified"])
+        row.extend([stamp, "已验证"])
     old = {}
     if (dest / "report.csv").exists():
         with (dest / "report.csv").open(newline="", encoding="utf8") as f:
@@ -195,23 +195,23 @@ def save(rows, dest):
         links.append(body + "#" + label)
         prior = old.get(name, [name] + [""] * 8)
         report.append(
-            [label, *prior[1:9], prior[9] if len(prior) > 9 else "", "Not reverified"]
+            [label, *prior[1:9], prior[9] if len(prior) > 9 else "", "未复核"]
         )
-    with open("report.csv", "w", newline="") as f:
+    with open("report.csv", "w", newline="", encoding="utf8") as f:
         w = csv.writer(f)
         w.writerow(
             [
-                "Profile",
-                "URL Test ms",
+                "配置",
+                "请求耗时（毫秒）",
                 "Cloudflare 1 Mbps",
                 "Google 1 Mbps",
                 "Cloudflare 2 Mbps",
                 "Google 2 Mbps",
                 "Cloudflare 3 Mbps",
-                "Mean Mbps",
-                "TLS certificate verification",
-                "Last verified",
-                "Status",
+                "均速（Mbps）",
+                "TLS 证书验证",
+                "上次验证",
+                "状态",
             ]
         )
         w.writerows(report)
@@ -229,7 +229,7 @@ def publish():
     if sp.run(
         ["git", "diff", "--cached", "--quiet", "--", "sub.txt", "report.csv"], cwd=ROOT
     ).returncode:
-        git("commit", "-m", "Refresh verified profiles", "--", "sub.txt", "report.csv")
+        git("commit", "-m", "更新测量记录", "--", "sub.txt", "report.csv")
     git("push", "origin", "main")
 
 

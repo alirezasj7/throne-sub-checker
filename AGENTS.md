@@ -1,3 +1,3 @@
-# Manual subscription refresh
+# 手动更新
 
-When the user sends «آپدیت» as a standalone request for the subscription checker, run python -u update.py --publish from the throne-sub-checker repository on this Windows machine. Wait for both stages to finish. Check the git push and report fresh and retained counts separately from report.csv and warp-sni.csv. Link the public sub.txt and public reports, and give the user the local private/verified.json path. Do not publish private files or keys. Keep automatic scheduling disabled unless explicitly requested.
+用户单独发送「آپدیت」时，在本仓库运行 python -u update.py --publish。等待两项测试结束，检查推送结果，分别汇报新增验证和保留的记录。提供公开订阅及两份报告的链接，并注明本地 private/verified.json 的位置。禁止上传私钥或私人配置。除非用户明确要求，否则保持自动任务关闭。

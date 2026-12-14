@@ -1,8 +1,8 @@
-# WarpScout · 2026-12-14
+# 隧道测试 · 2026-12-14
 
-[WarpScout v0.19.0](https://github.com/vernette/warpscout/releases/tag/v0.19.0) with local Windows interface binding. IPv4 sample, including earlier endpoints. Counts are protocol and endpoint tests. No IPv6 route was available.
+Windows 下的 IPv4 抽样测试。没有可用的 IPv6 路由。
 
-| Mode | Checked | Initial tunnel success | Five downloads |
+| 模式 | 测试次数 | 初次连通 | 完成五次下载 |
 |---|---:|---:|---:|
 | wg | 32 | 11 | 0 |
 | awg | 32 | 7 | 0 |
@@ -13,13 +13,9 @@
 | nested-awg | 1 | 0 | 0 |
 | nested-awg31 | 1 | 0 | 0 |
 
-Nested tests used AWG as the outer tunnel. All initial successes failed the subsequent HTTPS check or interrupted the five-file sequence. The additional built-in AWG speed test yielded no throughput measurement. No entries were added to [the subscription](sub.txt).
+嵌套测试的外层为 AWG。以下地址仅初次连通，未通过连续下载测试。
 
-## Diagnostic results only
-
-These addresses are not verified for sustained traffic.
-
-| Mode | Endpoint | Tunnel RTT (ms) | Loss |
+| 模式 | 地址 | 隧道往返时间（毫秒） | 丢包率 |
 |---|---|---:|---:|
 | wg | 8.6.112.247:2408 | 76.3 | 0% |
 | wg | 8.35.211.188:500 | 89.6 | 0% |

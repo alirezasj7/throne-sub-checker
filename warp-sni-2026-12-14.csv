@@ -1,4 +1,4 @@
-HTTP version,Endpoint,SNI,5 download mean Mbps,CF1,Google1,CF2,Google2,CF3
+HTTP 版本,地址,SNI,五次均速（Mbps）,CF1,Google1,CF2,Google2,CF3
 2,162.159.198.32:4443,linkedin.com,1.162,0.867,1.132,1.294,1.266,1.25
 2,162.159.198.32:8443,linkedin.com,1.119,0.833,1.177,1.26,1.199,1.128
 2,162.159.198.32:4500,linkedin.com,1.084,0.823,1.057,1.19,1.008,1.341

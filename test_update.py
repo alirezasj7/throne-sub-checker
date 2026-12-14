@@ -14,9 +14,9 @@ class ManualUpdate(unittest.TestCase):
             seed = {"private_key": "never-publish"}
             masque.export(root, seed, [(a, [1] * 5), (b, [1] * 4)])
             masque.export(root, seed, [(b, [2] * 5)])
-            report = (root / masque.REPORT).read_text()
+            report = (root / masque.REPORT).read_text(encoding="utf8")
             self.assertNotIn("never-publish", report)
-            self.assertIn("Not reverified", report)
+            self.assertIn("未复核", report)
             self.assertEqual(
                 len(
                     json.loads((root / "private/verified.json").read_text())[
@@ -27,7 +27,7 @@ class ManualUpdate(unittest.TestCase):
             )
             with self.assertRaises(RuntimeError):
                 masque.export(root, seed, [(b, [1, 1, 0, 1, 1])])
-            self.assertEqual(report, (root / masque.REPORT).read_text())
+            self.assertEqual(report, (root / masque.REPORT).read_text(encoding="utf8"))
 
     def test_partial(self):
         with patch(

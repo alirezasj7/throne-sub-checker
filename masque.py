@@ -138,16 +138,16 @@ def export(root, sample, rows, stamp=None):
     if not current:
         raise RuntimeError("No verified MASQUE results. Previous files retained.")
     stamp = stamp or datetime.datetime.now().astimezone().isoformat(timespec="seconds")
-    saved = {i: (r, stamp, "Verified") for i, r in current.items()}
+    saved = {i: (r, stamp, "已验证") for i, r in current.items()}
     report = root / REPORT
     if report.exists():
-        with report.open(newline="") as f:
+        with report.open(newline="", encoding="utf8") as f:
             for row in list(csv.reader(f))[1:]:
                 ip, p = row[1].split(":")
                 i = (int(row[0]), ip, int(p), row[2])
                 rates = list(map(float, row[4:9]))
                 if i in allowed and verified(rates):
-                    saved.setdefault(i, (rates, row[9], "Not reverified"))
+                    saved.setdefault(i, (rates, row[9], "未复核"))
     ordered = sorted(
         saved, key=lambda i: (i not in current, -statistics.mean(saved[i][0]))
     )
@@ -173,21 +173,21 @@ def export(root, sample, rows, stamp=None):
             stdout=sp.DEVNULL,
             stderr=sp.DEVNULL,
         )
-        with (tmp / REPORT).open("w", newline="") as f:
+        with (tmp / REPORT).open("w", newline="", encoding="utf8") as f:
             w = csv.writer(f)
             w.writerow(
                 [
-                    "HTTP version",
-                    "Endpoint",
+                    "HTTP 版本",
+                    "地址",
                     "SNI",
-                    "5 download mean Mbps",
+                    "五次均速（Mbps）",
                     "CF1",
                     "Google1",
                     "CF2",
                     "Google2",
                     "CF3",
-                    "Last verified",
-                    "Status",
+                    "上次验证",
+                    "状态",
                 ]
             )
             w.writerows(table)
