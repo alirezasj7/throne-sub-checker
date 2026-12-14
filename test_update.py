@@ -29,6 +29,7 @@ class ManualUpdate(unittest.TestCase):
                 masque.export(root, seed, [(b, [1, 1, 0, 1, 1])])
             self.assertEqual(report, (root / masque.REPORT).read_text(encoding="utf8"))
 
+    @patch("update.ROOT", Path("test-no-release"))
     def test_partial(self):
         with patch(
             "update.sp.run",

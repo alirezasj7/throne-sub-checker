@@ -16,6 +16,14 @@ def update(publish=False):
             failed.append(script)
         else:
             files.extend(outputs)
+            if script == "masque.py" and (ROOT / "private/release-key.sha256").exists():
+                result = sp.run(
+                    [sys.executable, "-u", "release_pair.py"], cwd=ROOT, check=False
+                )
+                if result.returncode:
+                    failed.append("release_pair.py")
+                else:
+                    files.extend(["throne.json", "hiddify.json"])
     if publish and files:
 
         def git(*args, check=True):
