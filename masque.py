@@ -211,6 +211,9 @@ def run():
             zip(group, batch(group, sample, interface, ROOT / "private/thronebox.exe"))
         )
     export(ROOT, sample, results)
+    import hid_sub
+
+    hid_sub.make(ROOT)
 
 
 if __name__ == "__main__":

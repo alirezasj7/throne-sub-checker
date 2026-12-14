@@ -9,7 +9,7 @@ def update(publish=False):
     failed = []
     for script, outputs in [
         ("checker.py", ["sub.txt", "report.csv"]),
-        ("masque.py", ["warp-sni.csv"]),
+        ("masque.py", ["warp-sni.csv", "hiddify.txt"]),
     ]:
         result = sp.run([sys.executable, "-u", script], cwd=ROOT, check=False)
         if result.returncode:

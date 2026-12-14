@@ -38,5 +38,7 @@ class ManualUpdate(unittest.TestCase):
                 update.update(True)
             calls = [c.args[0] for c in run.call_args_list]
             self.assertEqual([c[-1] for c in calls[:2]], ["checker.py", "masque.py"])
-            self.assertEqual(calls[2], ["git", "add", "--", "warp-sni.csv"])
+            self.assertEqual(
+                calls[2], ["git", "add", "--", "warp-sni.csv", "hiddify.txt"]
+            )
             self.assertEqual(calls[-1], ["git", "push", "origin", "main"])
