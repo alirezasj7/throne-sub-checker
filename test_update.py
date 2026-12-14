@@ -1,0 +1,42 @@
+import json, tempfile, unittest
+from pathlib import Path
+from unittest.mock import patch, Mock
+import masque, update
+
+
+class ManualUpdate(unittest.TestCase):
+    def test_retention(self):
+        self.assertEqual(len(set(masque.targets())), 70)
+        with tempfile.TemporaryDirectory() as d, patch("masque.sp.run"):
+            root = Path(d)
+            (root / "private").mkdir()
+            a, b = masque.targets()[:2]
+            seed = {"private_key": "never-publish"}
+            masque.export(root, seed, [(a, [1] * 5), (b, [1] * 4)])
+            masque.export(root, seed, [(b, [2] * 5)])
+            report = (root / masque.REPORT).read_text()
+            self.assertNotIn("never-publish", report)
+            self.assertIn("Not reverified", report)
+            self.assertEqual(
+                len(
+                    json.loads((root / "private/verified.json").read_text())[
+                        "endpoints"
+                    ]
+                ),
+                2,
+            )
+            with self.assertRaises(RuntimeError):
+                masque.export(root, seed, [(b, [1, 1, 0, 1, 1])])
+            self.assertEqual(report, (root / masque.REPORT).read_text())
+
+    def test_partial(self):
+        with patch(
+            "update.sp.run",
+            side_effect=[Mock(returncode=n) for n in [1, 0, 0, 1, 0, 0]],
+        ) as run:
+            with self.assertRaises(SystemExit):
+                update.update(True)
+            calls = [c.args[0] for c in run.call_args_list]
+            self.assertEqual([c[-1] for c in calls[:2]], ["checker.py", "masque.py"])
+            self.assertEqual(calls[2], ["git", "add", "--", "warp-sni.csv"])
+            self.assertEqual(calls[-1], ["git", "push", "origin", "main"])

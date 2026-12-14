@@ -6,3 +6,6 @@
 !.gitignore
 !sub.txt
 !report.csv
+private/
+!warp-sni.csv
+!AGENTS.md
