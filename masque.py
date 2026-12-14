@@ -7,12 +7,21 @@ REPORT = "warp-sni.csv"
 
 
 def targets():
-    return [
-        (v, "162.159.198." + str(last), p, n)
+    # IPv4 endpoints from a6462886/my-warp-config, dist/warp-masque.yaml.
+    # Only use addresses; keep the existing local account and SNI settings.
+    shared = ("198.1", "198.2", "199.1", "199.2")
+    standard = [
+        (v, "162.159." + suffix, p, n)
         for v in (2, 3)
-        for last in ((32, 2, 1) if v == 2 else (1, 2))
+        for suffix in (("198.32", *shared) if v == 2 else shared)
         for p in (1701, 443, 500, 4500, 4443, 8443, 8095)
         for n in ("linkedin.com", "chatgpt.com")
+    ]
+    extra_h2 = [(26, 8095), (43, 1701), (169, 4443), (232, 443)]
+    return standard + [
+        (2, f"162.159.198.{last}", port, name)
+        for last, port in extra_h2
+        for name in ("linkedin.com", "chatgpt.com")
     ]
 
 

@@ -8,6 +8,24 @@ import profiles
 
 
 class Checks(unittest.TestCase):
+    def test_supplemental_sources(self):
+        sources = (
+            (checker.ROOT / "sources.txt").read_text(encoding="ascii").splitlines()
+        )
+        self.assertEqual(len(set(sources)), len(sources))
+        self.assertTrue(any("/NiREvil/" in link for link in sources))
+        self.assertTrue(
+            all(
+                link.startswith("https://raw.githubusercontent.com/")
+                for link in sources
+            )
+        )
+        base = "https://example.org/list"
+        html = f"<pre><code>{base}\n{sources[0]}</code></pre>"
+        self.assertEqual(checker.source_links(html), [base, *sources])
+        with self.assertRaises(RuntimeError):
+            checker.source_links("")
+
     def test_formats(self):
         before = Path.cwd()
         with tempfile.TemporaryDirectory() as d:
@@ -40,7 +58,9 @@ class Checks(unittest.TestCase):
                     lines = (folder / "sub.txt").read_text().splitlines()
                     self.assertEqual(len(lines), 2)
                     self.assertEqual(lines[1].count("Previous-"), 1)
-                    self.assertIn("未复核", (folder / "report.csv").read_text(encoding="utf8"))
+                    self.assertIn(
+                        "未复核", (folder / "report.csv").read_text(encoding="utf8")
+                    )
                 checker.save([(v, 123, [1] * 5) for v in rows], folder)
                 self.assertNotIn("Previous-", (folder / "sub.txt").read_text())
             finally:

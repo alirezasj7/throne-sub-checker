@@ -5,6 +5,7 @@ import http.client as h
 import json
 import random
 import socket
+from functools import lru_cache
 import ssl
 import subprocess as sp
 import time
@@ -16,9 +17,9 @@ interface = ""
 ctx = ssl.create_default_context()
 
 
-targets = {
-    x: socket.gethostbyname(x) for x in ["www.gstatic.com", "speed.cloudflare.com"]
-}
+@lru_cache(maxsize=2)
+def target_ip(host):
+    return socket.gethostbyname(host)
 
 
 def fetch(i, n, port):
@@ -32,7 +33,7 @@ def fetch(i, n, port):
     )
     c = h.HTTPConnection("127.0.0.1", port, timeout=6 if not n else 11)
     try:
-        c.set_tunnel(targets[host] if L[i]["type"] == "wireguard" else host, 443)
+        c.set_tunnel(target_ip(host) if L[i]["type"] == "wireguard" else host, 443)
         t = time.monotonic()
         c.connect()
         c.sock = ctx.wrap_socket(c.sock, server_hostname=host)

@@ -6,7 +6,9 @@ import masque, update
 
 class ManualUpdate(unittest.TestCase):
     def test_retention(self):
-        self.assertEqual(len(set(masque.targets())), 70)
+        self.assertEqual(len(set(masque.targets())), 134)
+        self.assertIn((2, "162.159.198.32", 1701, "linkedin.com"), masque.targets())
+        self.assertIn((2, "162.159.198.43", 1701, "chatgpt.com"), masque.targets())
         with tempfile.TemporaryDirectory() as d, patch("masque.sp.run"):
             root = Path(d)
             (root / "private").mkdir()

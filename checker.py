@@ -78,11 +78,7 @@ def download(link, dest):
     return False
 
 
-def collect():
-    f = Path("index")
-    if not download(INDEX, f):
-        raise RuntimeError("Index download failed")
-    s = f.read_text(encoding="utf8")
+def source_links(s):
     links = list(
         dict.fromkeys(
             html.unescape(x)
@@ -92,6 +88,33 @@ def collect():
     )
     if not links:
         raise RuntimeError("No sources")
+
+    def identity(link):
+        return (
+            link.replace("/refs/heads/", "/")
+            .replace("https://github.com/", "https://raw.githubusercontent.com/")
+            .replace("/raw/main/", "/main/")
+        )
+
+    seen = {identity(link) for link in links}
+    for link in (ROOT / "sources.txt").read_text(encoding="utf8").splitlines():
+        link = link.strip()
+        if not link or link.startswith("#"):
+            continue
+        if not link.startswith("https://raw.githubusercontent.com/") or "?" in link:
+            raise ValueError("Only public GitHub sources are allowed")
+        if identity(link) not in seen:
+            links.append(link)
+            seen.add(identity(link))
+    return links
+
+
+def collect():
+    f = Path("index")
+    if not download(INDEX, f):
+        raise RuntimeError("Index download failed")
+    s = f.read_text(encoding="utf8")
+    links = source_links(s)
     Path("raw").mkdir()
     print("Sources", len(links))
     with cf.ThreadPoolExecutor(12) as pool:
