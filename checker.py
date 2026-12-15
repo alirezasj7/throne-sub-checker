@@ -118,29 +118,94 @@ def source_links(s):
     return active
 
 
-CHANNEL = "https://t.me/s/Hy2_F"
+CHANNELS = (
+    "Hy2_F",
+    "vpnjey",
+    "SOSkeyNET",
+    "KAFING_2",
+    "dns68",
+    "wxdy666",
+    "outlineOpenKey",
+    "exclavevpn",
+)
 
 
-def channel_feed(cursor):
+def paste_links(page):
+    import base64
     import urllib.request
 
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *args):
+            return None
+
+    opener = urllib.request.build_opener(NoRedirect)
+    urls = dict.fromkeys(
+        re.findall(r'https://pastee\.dev/r/[a-zA-Z0-9]{6,32}/0(?=[\s"<>]|$)', page)
+    )
+    for address in urls:
+        try:
+            with opener.open(address, timeout=8) as response:
+                data = response.read(2000001)
+            if len(data) > 2000000:
+                continue
+            if b"://" not in data[:500]:
+                data = base64.urlsafe_b64decode(data + b"===")
+            yield from (
+                m[0] for m in profiles.pat.finditer(data.decode("utf8", "replace"))
+            )
+        except (OSError, ValueError) as exc:
+            print("dns68 feed skipped", type(exc).__name__)
+
+
+def channel_feed(cursor, name="Hy2_F"):
+    import urllib.request
+
+    if name not in CHANNELS:
+        raise ValueError("Unknown channel")
+    base = "https://t.me/s/" + name
     latest = cursor
     before = None
     lines = []
+    pages = 0
     while True:
-        address = CHANNEL if before is None else f"{CHANNEL}?before={before}"
+        address = base if before is None else f"{base}?before={before}"
         with urllib.request.urlopen(address, timeout=18) as response:
             page = response.read(8000000).decode("utf8")
-        ids = [int(x) for x in re.findall(r'data-post="Hy2_F/(\d+)"', page)]
+        parts = re.split(
+            r'data-post="' + re.escape(name) + r'/(\d+)"', page, flags=re.I
+        )
+        ids = list(map(int, parts[1::2]))
         if not ids or (before and min(ids) >= before):
             raise ValueError("Invalid channel page")
         latest = max(latest, max(ids))
-        lines.extend(m.group(0) for m in profiles.pat.finditer(
-            re.sub(r"[\u200b\u200e\u200f]", " ", html.unescape(page))
-        ))
-        if min(ids) <= cursor or not re.search(r'href="/s/Hy2_F\?before=\d+"', page):
+        pages += 1
+        text = html.unescape(" ".join(parts[2::2]))
+        lines.extend(
+            m[0]
+            for m in profiles.pat.finditer(re.sub(r"[\u200b\u200e\u200f]", " ", text))
+        )
+        if name == "dns68":
+            new = " ".join(
+                block for post, block in zip(ids, parts[2::2]) if post > cursor
+            )
+            lines.extend(paste_links(new))
+        if (
+            min(ids) <= cursor
+            or (not cursor and pages >= (1 if name == "dns68" else 6))
+            or not re.search(
+                r'href="/s/' + re.escape(name) + r'\?before=\d+"', page, re.I
+            )
+        ):
             return latest, lines
         before = min(ids)
+
+
+def read_channel(name, cursor):
+    try:
+        return channel_feed(cursor, name)
+    except (OSError, ValueError) as exc:
+        print(name, "unavailable, checkpoint retained", type(exc).__name__)
+        return cursor, []
 
 
 def fingerprint(item):
@@ -152,26 +217,32 @@ def refresh():
     cache.parent.mkdir(exist_ok=True)
     state = json.loads(cache.read_text()) if cache.exists() else {}
     known = set(state.get("tested", []))
-    cursor = state.get("channel", 0)
+    cursors = state.get("channels", {})
+    cursors.setdefault("Hy2_F", state.get("channel", 0))
     items = collect()
-    try:
-        latest, lines = channel_feed(cursor)
-    except (OSError, ValueError) as exc:
-        print("Hy2_F unavailable, checkpoint retained", type(exc).__name__)
-        latest, lines = cursor, []
-    channel = set()
-    for line in lines:
-        try:
-            item = profiles.parse(line)
-            channel.add(fingerprint(item))
-            items.append(item)
-        except Exception:
-            continue
+    checkpoints = {}
+    with cf.ThreadPoolExecutor(4) as pool:
+        tasks = {
+            name: pool.submit(read_channel, name, cursors.get(name, 0))
+            for name in CHANNELS
+        }
+        for name, task in tasks.items():
+            latest, lines = task.result()
+            keys = set()
+            for line in lines:
+                try:
+                    item = profiles.parse(line)
+                except Exception:
+                    continue
+                keys.add(fingerprint(item))
+                items.append(item)
+            checkpoints[name] = latest, keys
+            print(name, latest, "profiles", len(keys))
     published = {fingerprint(o) for o in include_previous([], ROOT)}
     known.update(published)
     unique = {fingerprint(o): o for o in items}
     pending = [o for k, o in unique.items() if k not in known]
-    print("Hy2_F", latest, "Skipped", len(unique)-len(pending), "New", len(pending))
+    print("Skipped", len(unique) - len(pending), "New", len(pending))
     if pending:
         rows = test(pending)
         if rows:
@@ -179,11 +250,11 @@ def refresh():
         else:
             print("No new verified profiles, keeping subscription")
         known.update(fingerprint(o) for o in probe.L)
-        # Retry unresolved channel hosts rather than losing them behind the cursor.
-        if channel - known:
-            latest = cursor
+    for name, (latest, keys) in checkpoints.items():
+        if keys <= known:
+            cursors[name] = latest
     tmp = cache.with_suffix(".tmp")
-    tmp.write_text(json.dumps(dict(channel=latest, tested=sorted(known))))
+    tmp.write_text(json.dumps(dict(channels=cursors, tested=sorted(known))))
     tmp.replace(cache)
 
 

@@ -81,8 +81,11 @@ class Checks(unittest.TestCase):
     def test_channel_pages(self):
         from unittest.mock import patch
         from io import BytesIO
+
         pages = [
-            BytesIO(b'<div data-post="Hy2_F/9">hy2://x@example.org:443?a=1&amp;b=2</div><a href="/s/Hy2_F?before=9">'),
+            BytesIO(
+                b'<div data-post="Hy2_F/9">hy2://x@example.org:443?a=1&amp;b=2</div><a href="/s/Hy2_F?before=9">'
+            ),
             BytesIO(b'<div data-post="Hy2_F/7">anytls://y@example.org:443</div>'),
         ]
         with patch("urllib.request.urlopen", side_effect=pages):
@@ -93,13 +96,33 @@ class Checks(unittest.TestCase):
 
     def test_history(self):
         from unittest.mock import patch
+
         uri = "hy2://demo@example.org:443"
+
         def failed(items):
             checker.probe.L = items
             return []
-        with tempfile.TemporaryDirectory() as d, patch.object(checker, "ROOT", Path(d)),              patch.object(checker, "collect", side_effect=lambda: [profiles.parse(uri+"#other")]),              patch.object(checker.probe, "L", []),              patch.object(checker, "test", side_effect=failed) as test,              patch.object(checker, "channel_feed", side_effect=[
-                 (9, [uri+"#one"]), (10, [uri+"#two"]), (11, [uri+"0"]), OSError()
-             ]) as feed:
+
+        with (
+            tempfile.TemporaryDirectory() as d,
+            patch.object(checker, "ROOT", Path(d)),
+            patch.object(checker, "CHANNELS", ("Hy2_F",)),
+            patch.object(
+                checker, "collect", side_effect=lambda: [profiles.parse(uri + "#other")]
+            ),
+            patch.object(checker.probe, "L", []),
+            patch.object(checker, "test", side_effect=failed) as test,
+            patch.object(
+                checker,
+                "channel_feed",
+                side_effect=[
+                    (9, [uri + "#one"]),
+                    (10, [uri + "#two"]),
+                    (11, [uri + "0"]),
+                    OSError(),
+                ],
+            ) as feed,
+        ):
             checker.refresh()
             checker.refresh()
             self.assertEqual(test.call_count, 1)
@@ -107,5 +130,52 @@ class Checks(unittest.TestCase):
             self.assertEqual(test.call_count, 2)
             self.assertEqual(test.call_args.args[0][0]["server_port"], 4430)
             checker.refresh()
-            feed.assert_called_with(11)
-            self.assertNotIn("demo", (Path(d)/"private/main-history.json").read_text())
+            feed.assert_called_with(11, "Hy2_F")
+            self.assertNotIn(
+                "demo", (Path(d) / "private/main-history.json").read_text()
+            )
+
+    def test_channel_checkpoints(self):
+        import json
+        from unittest.mock import patch
+
+        def read(cursor, name):
+            if name == "dns68":
+                raise OSError()
+            self.assertEqual(cursor, 831)
+            return 832, []
+
+        with (
+            tempfile.TemporaryDirectory() as d,
+            patch.object(checker, "ROOT", Path(d)),
+            patch.object(checker, "collect", return_value=[]),
+            patch.object(checker, "CHANNELS", ("Hy2_F", "dns68")),
+            patch.object(checker, "channel_feed", side_effect=read),
+        ):
+            cache = Path(d) / "private/main-history.json"
+            cache.parent.mkdir()
+            cache.write_text(json.dumps({"channel": 831, "channels": {"dns68": 81}}))
+            checker.refresh()
+            self.assertEqual(
+                json.loads(cache.read_text())["channels"], {"Hy2_F": 832, "dns68": 81}
+            )
+
+    def test_paste_scope(self):
+        from unittest.mock import patch
+        from io import BytesIO
+        import base64
+
+        uri = "hy2://demo@example.org:443"
+        link = "https://pastee.dev/r/abcdefgh/0"
+        with patch("urllib.request.build_opener") as opener:
+            fetch = opener.return_value.open
+            fetch.return_value = BytesIO(base64.b64encode(uri.encode()))
+            self.assertEqual(
+                list(
+                    checker.paste_links(
+                        f"{link} {link} https://example.org/r/abcdefgh/0"
+                    )
+                ),
+                [uri],
+            )
+            fetch.assert_called_once_with(link, timeout=8)
