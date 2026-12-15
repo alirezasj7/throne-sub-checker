@@ -179,3 +179,47 @@ class Checks(unittest.TestCase):
                 [uri],
             )
             fetch.assert_called_once_with(link, timeout=8)
+
+    def test_hysteria_stability(self):
+        from unittest.mock import patch
+
+        with patch("probe.time.sleep"), patch("probe.fetch", side_effect=[1, 1, 0]):
+            self.assertEqual(checker.probe.stable_downloads(1, None, 1234), 0)
+        with (
+            patch("probe.time.sleep") as sleep,
+            patch("probe.fetch", return_value=2) as fetch,
+        ):
+            self.assertEqual(checker.probe.stable_downloads(1, None, 1234), 1)
+            self.assertEqual(fetch.call_count, 7)
+            sleep.assert_any_call(50)
+        with (
+            patch("probe.time.sleep"),
+            patch("probe.fetch", return_value=2),
+            patch("probe.time.monotonic", side_effect=[0, 7]),
+        ):
+            self.assertEqual(checker.probe.stable_downloads(1, None, 1234), 0)
+
+    def test_stability_filter_preserves_other_protocols(self):
+        from unittest.mock import patch
+
+        items = [
+            {"type": t, "server": "example.org"}
+            for t in ("hysteria2", "anytls", "hysteria")
+        ]
+
+        def batch(indices, n, request=None):
+            if request is None:
+                return {i: 1 for i in indices}
+            self.assertIs(request, checker.probe.stable_downloads)
+            self.assertEqual(set(indices), {0, 2})
+            return {0: 0, 2: 1}
+
+        with (
+            patch("profiles.resolve", return_value="1.1.1.1"),
+            patch("probe.batch", side_effect=batch),
+            patch("probe.L", []),
+            patch("probe.ips", {}),
+        ):
+            rows = checker.test(items)
+            self.assertEqual({row[0]["type"] for row in rows}, {"anytls", "hysteria"})
+            self.assertTrue(all(len(row[2]) == 5 for row in rows))

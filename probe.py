@@ -58,7 +58,20 @@ def fetch(i, n, port):
         c.close()
 
 
-def batch(B, n):
+def stable_downloads(i, n, port):
+    # Keep the same core running across activity and an idle interval.
+    time.sleep((i % 13) * 0.5)
+    for step, pause in enumerate((0, 20, 20, 20, 50, 20, 30), 1):
+        time.sleep(pause)
+        start = time.monotonic()
+        if fetch(i, step, port) <= 0 or time.monotonic() - start > 6:
+            return 0
+    return 1
+
+
+def batch(B, n, request=None):
+    if request is None:
+        request = fetch
     base = random.randrange(15000, 43000)
     cfg = dict(
         log=dict(level="error"),
@@ -100,7 +113,8 @@ def batch(B, n):
                     zip(
                         B,
                         pool.map(
-                            lambda pair: fetch(pair[1], n, base + pair[0]), enumerate(B)
+                            lambda pair: request(pair[1], n, base + pair[0]),
+                            enumerate(B),
                         ),
                     )
                 )
@@ -112,4 +126,4 @@ def batch(B, n):
     if len(B) == 1:
         return {B[0]: -1}
     m = len(B) // 2
-    return {**batch(B[:m], n), **batch(B[m:], n)}
+    return {**batch(B[:m], n, request), **batch(B[m:], n, request)}

@@ -303,6 +303,12 @@ def test(items):
         rounds.append(r)
         if not B:
             return []
+    targets = [i for i in B if probe.L[i]["type"] in ("hysteria", "hysteria2")]
+    for start in range(0, len(targets), 13):
+        group = targets[start : start + 13]
+        print("Checking sustained Hysteria downloads", len(group))
+        result = probe.batch(group, None, probe.stable_downloads)
+        B = [i for i in B if result.get(i, 1) > 0]
     return [(probe.L[i], rounds[0][i], [r[i] for r in rounds[1:]]) for i in B]
 
 
