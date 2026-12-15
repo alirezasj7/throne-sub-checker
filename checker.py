@@ -127,6 +127,22 @@ CHANNELS = (
     "wxdy666",
     "outlineOpenKey",
     "exclavevpn",
+    "oneclickvpnkeys",
+    "V2ray_Collector",
+    "OutlineReleasedKey",
+    "v2ray_configs_pools",
+    "EXPRESSVPN_420",
+    "B2Hub",
+    "VPsave",
+    "prrofile_purple",
+    "v2rayng3",
+    "Daily_Configs",
+    "tootffarangi",
+    "v2ray313",
+    "V2ray_Alpha",
+    "vpnv2rayNGv",
+    "v2ray_phoenix",
+    "V2ray_confiig",
 )
 
 
