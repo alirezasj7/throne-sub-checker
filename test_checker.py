@@ -26,6 +26,18 @@ class Checks(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             checker.source_links("")
 
+    def test_excluded_source_alias(self):
+        from unittest.mock import patch
+
+        link = "https://raw.githubusercontent.com/example/sub/main/all.txt"
+        alias = "https://github.com/example/sub/raw/refs/heads/main/all.txt"
+        keep = "https://example.org/keep"
+        with tempfile.TemporaryDirectory() as d, patch.object(checker, "ROOT", Path(d)):
+            (Path(d) / "sources.txt").write_text("")
+            (Path(d) / "excluded.sha256").write_text(checker.source_id(link))
+            page = f"<pre><code>{alias}\n{keep}</code></pre>"
+            self.assertEqual(checker.source_links(page), [keep])
+
     def test_formats(self):
         before = Path.cwd()
         with tempfile.TemporaryDirectory() as d:

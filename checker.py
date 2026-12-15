@@ -78,6 +78,18 @@ def download(link, dest):
     return False
 
 
+def source_identity(link):
+    return (
+        link.replace("/refs/heads/", "/")
+        .replace("https://github.com/", "https://raw.githubusercontent.com/")
+        .replace("/raw/main/", "/main/")
+    )
+
+
+def source_id(link):
+    return hashlib.sha256(source_identity(link).encode("utf8")).hexdigest()
+
+
 def source_links(s):
     links = list(
         dict.fromkeys(
@@ -89,24 +101,21 @@ def source_links(s):
     if not links:
         raise RuntimeError("No sources")
 
-    def identity(link):
-        return (
-            link.replace("/refs/heads/", "/")
-            .replace("https://github.com/", "https://raw.githubusercontent.com/")
-            .replace("/raw/main/", "/main/")
-        )
-
-    seen = {identity(link) for link in links}
+    seen = {source_identity(link) for link in links}
     for link in (ROOT / "sources.txt").read_text(encoding="utf8").splitlines():
         link = link.strip()
         if not link or link.startswith("#"):
             continue
         if not link.startswith("https://raw.githubusercontent.com/") or "?" in link:
             raise ValueError("Only public GitHub sources are allowed")
-        if identity(link) not in seen:
+        if source_identity(link) not in seen:
             links.append(link)
-            seen.add(identity(link))
-    return links
+            seen.add(source_identity(link))
+    excluded = set((ROOT / "excluded.sha256").read_text(encoding="ascii").splitlines())
+    active = [link for link in links if source_id(link) not in excluded]
+    if not active:
+        raise RuntimeError("No active sources")
+    return active
 
 
 def collect():
