@@ -77,3 +77,35 @@ class Checks(unittest.TestCase):
                 self.assertNotIn("Previous-", (folder / "sub.txt").read_text())
             finally:
                 os.chdir(before)
+
+    def test_channel_pages(self):
+        from unittest.mock import patch
+        from io import BytesIO
+        pages = [
+            BytesIO(b'<div data-post="Hy2_F/9">hy2://x@example.org:443?a=1&amp;b=2</div><a href="/s/Hy2_F?before=9">'),
+            BytesIO(b'<div data-post="Hy2_F/7">anytls://y@example.org:443</div>'),
+        ]
+        with patch("urllib.request.urlopen", side_effect=pages):
+            latest, lines = checker.channel_feed(7)
+        self.assertEqual(latest, 9)
+        self.assertEqual(len(lines), 2)
+        self.assertIn("&b=2", lines[0])
+
+    def test_history(self):
+        from unittest.mock import patch
+        uri = "hy2://demo@example.org:443"
+        def failed(items):
+            checker.probe.L = items
+            return []
+        with tempfile.TemporaryDirectory() as d, patch.object(checker, "ROOT", Path(d)),              patch.object(checker, "collect", side_effect=lambda: [profiles.parse(uri+"#other")]),              patch.object(checker.probe, "L", []),              patch.object(checker, "test", side_effect=failed) as test,              patch.object(checker, "channel_feed", side_effect=[
+                 (9, [uri+"#one"]), (10, [uri+"#two"]), (11, [uri+"0"]), OSError()
+             ]) as feed:
+            checker.refresh()
+            checker.refresh()
+            self.assertEqual(test.call_count, 1)
+            checker.refresh()
+            self.assertEqual(test.call_count, 2)
+            self.assertEqual(test.call_args.args[0][0]["server_port"], 4430)
+            checker.refresh()
+            feed.assert_called_with(11)
+            self.assertNotIn("demo", (Path(d)/"private/main-history.json").read_text())

@@ -118,6 +118,75 @@ def source_links(s):
     return active
 
 
+CHANNEL = "https://t.me/s/Hy2_F"
+
+
+def channel_feed(cursor):
+    import urllib.request
+
+    latest = cursor
+    before = None
+    lines = []
+    while True:
+        address = CHANNEL if before is None else f"{CHANNEL}?before={before}"
+        with urllib.request.urlopen(address, timeout=18) as response:
+            page = response.read(8000000).decode("utf8")
+        ids = [int(x) for x in re.findall(r'data-post="Hy2_F/(\d+)"', page)]
+        if not ids or (before and min(ids) >= before):
+            raise ValueError("Invalid channel page")
+        latest = max(latest, max(ids))
+        lines.extend(m.group(0) for m in profiles.pat.finditer(
+            re.sub(r"[\u200b\u200e\u200f]", " ", html.unescape(page))
+        ))
+        if min(ids) <= cursor or not re.search(r'href="/s/Hy2_F\?before=\d+"', page):
+            return latest, lines
+        before = min(ids)
+
+
+def fingerprint(item):
+    return hashlib.sha256(json.dumps(item, sort_keys=True).encode()).hexdigest()
+
+
+def refresh():
+    cache = ROOT / "private" / "main-history.json"
+    cache.parent.mkdir(exist_ok=True)
+    state = json.loads(cache.read_text()) if cache.exists() else {}
+    known = set(state.get("tested", []))
+    cursor = state.get("channel", 0)
+    items = collect()
+    try:
+        latest, lines = channel_feed(cursor)
+    except (OSError, ValueError) as exc:
+        print("Hy2_F unavailable, checkpoint retained", type(exc).__name__)
+        latest, lines = cursor, []
+    channel = set()
+    for line in lines:
+        try:
+            item = profiles.parse(line)
+            channel.add(fingerprint(item))
+            items.append(item)
+        except Exception:
+            continue
+    published = {fingerprint(o) for o in include_previous([], ROOT)}
+    known.update(published)
+    unique = {fingerprint(o): o for o in items}
+    pending = [o for k, o in unique.items() if k not in known]
+    print("Hy2_F", latest, "Skipped", len(unique)-len(pending), "New", len(pending))
+    if pending:
+        rows = test(pending)
+        if rows:
+            save(rows, ROOT)
+        else:
+            print("No new verified profiles, keeping subscription")
+        known.update(fingerprint(o) for o in probe.L)
+        # Retry unresolved channel hosts rather than losing them behind the cursor.
+        if channel - known:
+            latest = cursor
+    tmp = cache.with_suffix(".tmp")
+    tmp.write_text(json.dumps(dict(channel=latest, tested=sorted(known))))
+    tmp.replace(cache)
+
+
 def collect():
     f = Path("index")
     if not download(INDEX, f):
@@ -158,7 +227,7 @@ def test(items):
         B = [i for i in B if r[i] > 0]
         rounds.append(r)
         if not B:
-            raise RuntimeError("No verified profiles, retaining last output")
+            return []
     return [(probe.L[i], rounds[0][i], [r[i] for r in rounds[1:]]) for i in B]
 
 
@@ -282,7 +351,7 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory(dir=ROOT) as folder:
         os.chdir(folder)
         try:
-            save(test(include_previous(collect(), ROOT)), ROOT)
+            refresh()
         finally:
             os.chdir(ROOT)
     if "--publish" in sys.argv:
