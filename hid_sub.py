@@ -1,4 +1,5 @@
 import json, ipaddress
+from masque import OPERATOR_SNI
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -15,7 +16,7 @@ def make(root=ROOT):
         sni = e["tls"]["server_name"]
         v = int(e["http_version"])
         if (
-            sni not in ("linkedin.com", "chatgpt.com")
+            sni not in OPERATOR_SNI.values()
             or v not in (2, 3)
             or not 0 < port < 65536
         ):

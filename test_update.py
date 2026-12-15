@@ -5,9 +5,17 @@ import masque, update
 
 
 class ManualUpdate(unittest.TestCase):
+    def test_operator_routes(self):
+        names = {item[-1] for item in masque.targets()}
+        self.assertEqual(names, {"chatgpt.com", "grok.com"})
+        self.assertEqual(
+            {item[:3] for item in masque.targets() if item[-1] == "chatgpt.com"},
+            {item[:3] for item in masque.targets() if item[-1] == "grok.com"},
+        )
+
     def test_retention(self):
         self.assertEqual(len(set(masque.targets())), 134)
-        self.assertIn((2, "162.159.198.32", 1701, "linkedin.com"), masque.targets())
+        self.assertIn((2, "162.159.198.32", 1701, "grok.com"), masque.targets())
         self.assertIn((2, "162.159.198.43", 1701, "chatgpt.com"), masque.targets())
         with tempfile.TemporaryDirectory() as d, patch("masque.sp.run"):
             root = Path(d)

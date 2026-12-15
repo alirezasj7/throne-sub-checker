@@ -6,6 +6,9 @@ ROOT = Path(__file__).resolve().parent
 REPORT = "warp-sni.csv"
 
 
+OPERATOR_SNI = {"Irancell": "chatgpt.com", "MCI": "grok.com"}
+
+
 def targets():
     # IPv4 endpoints from a6462886/my-warp-config, dist/warp-masque.yaml.
     # Only use addresses; keep the existing local account and SNI settings.
@@ -15,13 +18,13 @@ def targets():
         for v in (2, 3)
         for suffix in (("198.32", *shared) if v == 2 else shared)
         for p in (1701, 443, 500, 4500, 4443, 8443, 8095)
-        for n in ("linkedin.com", "chatgpt.com")
+        for n in OPERATOR_SNI.values()
     ]
     extra_h2 = [(26, 8095), (43, 1701), (169, 4443), (232, 443)]
     return standard + [
         (2, f"162.159.198.{last}", port, name)
         for last, port in extra_h2
-        for name in ("linkedin.com", "chatgpt.com")
+        for name in OPERATOR_SNI.values()
     ]
 
 
