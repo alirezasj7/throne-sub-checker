@@ -131,6 +131,10 @@ CHANNELS = (
     "HamyarVpnProxy",
     "sorenab2",
     "SylphNet",
+    "SSRSUB",
+    "ZDYZ2",
+    "CAA_V2ray",
+    "daily_free_vpn",
 )
 
 

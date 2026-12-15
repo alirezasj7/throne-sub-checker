@@ -31,3 +31,4 @@ https://raw.githubusercontent.com/wlunlocker/vpn-configs/main/blacklist_vpn2.txt
 https://raw.githubusercontent.com/UIRAN23/free-vpn-subscriptions/HEAD/sub/mihomo-all.yaml
 https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/All-Configs
 https://raw.githubusercontent.com/Ai123999/main/refs/heads/main/main
+https://raw.githubusercontent.com/ssrsub/ssr/master/v2ray
