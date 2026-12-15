@@ -25,3 +25,7 @@ https://raw.githubusercontent.com/giromo/Collector2/refs/heads/main/bulk/hysteri
 https://raw.githubusercontent.com/ermaozi01/free_clash_vpn/main/subscribe/v2ray.txt
 https://raw.githubusercontent.com/giromo/Collector/refs/heads/main/Splitted-By-Protocol/WireGuard.txt
 https://raw.githubusercontent.com/linzjian666/chromego_extractor/main/outputs/clash_meta_warp.yaml
+https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/HEAD/output/protocol/wireguard/singbox-0001.json
+https://raw.githubusercontent.com/sakazxc1400-creator/free-vpn-sub/data/output/sub-full.txt
+https://raw.githubusercontent.com/wlunlocker/vpn-configs/main/blacklist_vpn2.txt
+https://raw.githubusercontent.com/UIRAN23/free-vpn-subscriptions/HEAD/sub/mihomo-all.yaml
