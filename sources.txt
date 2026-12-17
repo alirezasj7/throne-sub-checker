@@ -32,3 +32,7 @@ https://raw.githubusercontent.com/UIRAN23/free-vpn-subscriptions/HEAD/sub/mihomo
 https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/All-Configs
 https://raw.githubusercontent.com/Ai123999/main/refs/heads/main/main
 https://raw.githubusercontent.com/ssrsub/ssr/master/v2ray
+https://raw.githubusercontent.com/tuftytech/ShellShift/subs/sub_hy2.txt
+https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/vless.txt
+https://raw.githubusercontent.com/indelingDanil/MyAppVPN-subs/output/vless.txt
+https://raw.githubusercontent.com/kilib1k/Sabkivpnfree/main/subscription.txt
