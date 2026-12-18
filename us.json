@@ -1,0 +1,54 @@
+{
+  "outbounds": [
+    {
+      "type": "anytls",
+      "server": "72.249.200.68",
+      "server_port": 8443,
+      "tls": {
+        "enabled": true,
+        "server_name": "72.249.200.68",
+        "insecure": false,
+        "disable_sni": true
+      },
+      "password": "afacef5b14b6e315f63a996d",
+      "tag": "US-01-AnyTLS"
+    },
+    {
+      "type": "hysteria2",
+      "server": "129.153.220.80",
+      "server_port": 443,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      },
+      "password": "a1af96a453698e684a4837a5112cb1b2",
+      "tag": "US-02-Hysteria2",
+      "detour": "US-01-AnyTLS"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "192.154.254.18",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "tag": "US-03-Shadowsocks"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "38.128.66.98",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "tag": "US-04-Shadowsocks"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "38.83.113.86",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "tag": "US-05-Shadowsocks"
+    }
+  ]
+}
