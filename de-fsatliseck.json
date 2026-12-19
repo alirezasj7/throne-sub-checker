@@ -1,0 +1,76 @@
+{
+  "outbounds": [
+    {
+      "type": "shadowsocks",
+      "server": "3.120.246.96",
+      "server_port": 443,
+      "method": "2022-blake3-chacha20-poly1305",
+      "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+      "tag": "DE-01-shadowsocks-424ms"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "35.180.202.232",
+      "server_port": 443,
+      "method": "2022-blake3-chacha20-poly1305",
+      "password": "+Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=",
+      "tag": "DE-03-shadowsocks-459ms"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "52.47.205.24",
+      "server_port": 443,
+      "method": "2022-blake3-chacha20-poly1305",
+      "password": "+Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=",
+      "tag": "DE-04-shadowsocks-525ms"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "35.181.171.140",
+      "server_port": 443,
+      "method": "2022-blake3-chacha20-poly1305",
+      "password": "+Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=",
+      "tag": "DE-44-shadowsocks-548ms"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "51.44.167.32",
+      "server_port": 443,
+      "method": "2022-blake3-chacha20-poly1305",
+      "password": "+Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=",
+      "tag": "DE-47-shadowsocks-1747ms"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "54.247.42.13",
+      "server_port": 443,
+      "method": "2022-blake3-chacha20-poly1305",
+      "password": "7HstuAK3+nvYIrIEPhfqX4XZ/dZg1+jpegsA44CYfMI=",
+      "tag": "DE-51-shadowsocks-884ms"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "3.252.124.239",
+      "server_port": 443,
+      "method": "2022-blake3-chacha20-poly1305",
+      "password": "0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=",
+      "tag": "DE-75-shadowsocks-1015ms"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "3.250.68.83",
+      "server_port": 443,
+      "method": "2022-blake3-chacha20-poly1305",
+      "password": "0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=",
+      "tag": "DE-81-shadowsocks-818ms"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "35.181.49.158",
+      "server_port": 443,
+      "method": "2022-blake3-chacha20-poly1305",
+      "password": "+Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=",
+      "tag": "DE-82-shadowsocks-645ms"
+    }
+  ]
+}
