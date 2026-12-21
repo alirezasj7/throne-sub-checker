@@ -2,7 +2,7 @@
   "outbounds": [
     {
       "type": "shadowsocks",
-      "server": "63.183.212.79",
+      "server": "18.196.171.232",
       "server_port": 443,
       "method": "2022-blake3-chacha20-poly1305",
       "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
@@ -10,15 +10,15 @@
     },
     {
       "type": "shadowsocks",
-      "server": "15.237.183.254",
+      "server": "63.176.170.218",
       "server_port": 443,
       "method": "2022-blake3-chacha20-poly1305",
-      "password": "+Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=",
+      "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
       "tag": "SS-02"
     },
     {
       "type": "shadowsocks",
-      "server": "63.185.118.47",
+      "server": "3.75.249.14",
       "server_port": 443,
       "method": "2022-blake3-chacha20-poly1305",
       "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
@@ -26,18 +26,18 @@
     },
     {
       "type": "shadowsocks",
-      "server": "3.72.36.76",
+      "server": "18.130.66.14",
       "server_port": 443,
       "method": "2022-blake3-chacha20-poly1305",
-      "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+      "password": "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=",
       "tag": "SS-04"
     },
     {
       "type": "shadowsocks",
-      "server": "18.159.39.253",
+      "server": "34.243.61.14",
       "server_port": 443,
       "method": "2022-blake3-chacha20-poly1305",
-      "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+      "password": "fm8CL5jyZM9rt9PW1BLZjVQUvhtm5fZo0v9bFn4EYwg=",
       "tag": "SS-05"
     },
     {
@@ -50,7 +50,7 @@
     },
     {
       "type": "shadowsocks",
-      "server": "18.184.191.236",
+      "server": "18.159.39.253",
       "server_port": 443,
       "method": "2022-blake3-chacha20-poly1305",
       "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
@@ -58,26 +58,26 @@
     },
     {
       "type": "shadowsocks",
-      "server": "63.180.248.242",
+      "server": "34.247.67.35",
       "server_port": 443,
       "method": "2022-blake3-chacha20-poly1305",
-      "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+      "password": "6YSUXkR17cOCbPeVMrgK6Pe6dC47fMdnRUyqhg4V5FM=",
       "tag": "SS-08"
     },
     {
       "type": "shadowsocks",
-      "server": "202.50.253.20",
-      "server_port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "server": "18.203.221.205",
+      "server_port": 443,
+      "method": "2022-blake3-chacha20-poly1305",
+      "password": "Z8yy3mrTNggga+EFt6YONkom0phLrgz3AO5EYBilQI8=",
       "tag": "SS-09"
     },
     {
       "type": "shadowsocks",
-      "server": "108.129.165.234",
-      "server_port": 443,
-      "method": "2022-blake3-chacha20-poly1305",
-      "password": "UMpXVw8mbNIJ0KIoQ5GDaKTLXonhuCDEQG8djWk/hIg=",
+      "server": "87.83.1.45",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
       "tag": "SS-10"
     }
   ]
