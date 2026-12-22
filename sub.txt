@@ -1,7 +1,10 @@
-anytls://06def026-5c0e-4161-b983-54c1d700964b@taiji.lol:51299?insecure=1&alpn=h2%2Chttp%2F1.1&sni=taiji.lol&security=tls#02-anytls-1.43Mbps
-anytls://1aec6745-e793-4326-9b0a-486175a8adb8@taiji.lol:11987?insecure=1&alpn=h2%2Chttp%2F1.1&sni=taiji.lol&security=tls#03-anytls-1.32Mbps
-anytls://06def026-5c0e-4161-b983-54c1d700964b@taiji.lol:27456?insecure=1&alpn=h2&sni=taiji.lol&security=tls#04-anytls-1.00Mbps
-anytls://06def026-5c0e-4161-b983-54c1d700964b@taiji.lol:27456?insecure=1&alpn=h2%2Chttp%2F1.1&sni=taiji.lol&security=tls#05-anytls-0.89Mbps
+anytls://ba8ae6ca-a28d-422d-8887-251c132f6f6d@noded13.gykisjdcth.top:10022?sni=noded13.gykisjdcth.top&security=tls#01-anytls-2.29Mbps
+anytls://ba8ae6ca-a28d-422d-8887-251c132f6f6d@noded13.gykisjdcth.top:10022?insecure=1&sni=noded13.gykisjdcth.top&security=tls#02-anytls-2.12Mbps
+anytls://c04f2d81-255f-454f-a27e-d5e671b9a807@noded14.gykisjdcth.top:10022?sni=noded14.gykisjdcth.top&security=tls#03-anytls-1.96Mbps
+anytls://06def026-5c0e-4161-b983-54c1d700964b@taiji.lol:51299?insecure=1&alpn=h2%2Chttp%2F1.1&sni=taiji.lol&security=tls#Previous-02-anytls-1.43Mbps
+anytls://1aec6745-e793-4326-9b0a-486175a8adb8@taiji.lol:11987?insecure=1&alpn=h2%2Chttp%2F1.1&sni=taiji.lol&security=tls#Previous-03-anytls-1.32Mbps
+anytls://06def026-5c0e-4161-b983-54c1d700964b@taiji.lol:27456?insecure=1&alpn=h2&sni=taiji.lol&security=tls#Previous-04-anytls-1.00Mbps
+anytls://06def026-5c0e-4161-b983-54c1d700964b@taiji.lol:27456?insecure=1&alpn=h2%2Chttp%2F1.1&sni=taiji.lol&security=tls#Previous-05-anytls-0.89Mbps
 hysteria2://eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ@152.32.254.68:5010?insecure=1&sni=152.32.254.68&obfs=salamander&obfs-password=7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9#Previous-01-hysteria2-2.01Mbps
 anytls://9f173b6e-3f39-4c3e-8c1a-4f8ca5a56643@jpaws.5560721.xyz:49993?sni=dean.5560721.xyz&security=tls#Previous-02-anytls-1.70Mbps
 anytls://9f173b6e-3f39-4c3e-8c1a-4f8ca5a56643@jpaws.5560721.xyz:60000?sni=jpan.5560721.xyz&security=tls#Previous-03-anytls-1.49Mbps
