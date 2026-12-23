@@ -16,7 +16,8 @@
       "mtu": 1280,
       "scanner": {
         "enabled": false
-      }
+      },
+      "use_ipv6": true
     },
     {
       "type": "masque",
@@ -34,7 +35,8 @@
       "mtu": 1280,
       "scanner": {
         "enabled": false
-      }
+      },
+      "use_ipv6": true
     },
     {
       "type": "masque",
@@ -52,7 +54,8 @@
       "mtu": 1280,
       "scanner": {
         "enabled": false
-      }
+      },
+      "use_ipv6": true
     },
     {
       "type": "masque",
@@ -70,7 +73,8 @@
       "mtu": 1280,
       "scanner": {
         "enabled": false
-      }
+      },
+      "use_ipv6": true
     },
     {
       "type": "masque",
@@ -88,7 +92,8 @@
       "mtu": 1280,
       "scanner": {
         "enabled": false
-      }
+      },
+      "use_ipv6": true
     },
     {
       "type": "masque",
@@ -106,7 +111,8 @@
       "mtu": 1280,
       "scanner": {
         "enabled": false
-      }
+      },
+      "use_ipv6": true
     },
     {
       "type": "masque",
@@ -124,7 +130,8 @@
       "mtu": 1280,
       "scanner": {
         "enabled": false
-      }
+      },
+      "use_ipv6": true
     },
     {
       "type": "masque",
@@ -142,7 +149,8 @@
       "mtu": 1280,
       "scanner": {
         "enabled": false
-      }
+      },
+      "use_ipv6": true
     },
     {
       "type": "masque",
@@ -160,7 +168,8 @@
       "mtu": 1280,
       "scanner": {
         "enabled": false
-      }
+      },
+      "use_ipv6": true
     },
     {
       "type": "masque",
@@ -178,7 +187,8 @@
       "mtu": 1280,
       "scanner": {
         "enabled": false
-      }
+      },
+      "use_ipv6": true
     },
     {
       "type": "masque",
@@ -196,7 +206,8 @@
       "mtu": 1280,
       "scanner": {
         "enabled": false
-      }
+      },
+      "use_ipv6": true
     },
     {
       "type": "masque",
@@ -214,7 +225,8 @@
       "mtu": 1280,
       "scanner": {
         "enabled": false
-      }
+      },
+      "use_ipv6": true
     },
     {
       "type": "masque",
@@ -232,7 +244,8 @@
       "mtu": 1280,
       "scanner": {
         "enabled": false
-      }
+      },
+      "use_ipv6": true
     },
     {
       "type": "masque",
@@ -250,7 +263,8 @@
       "mtu": 1280,
       "scanner": {
         "enabled": false
-      }
+      },
+      "use_ipv6": true
     },
     {
       "type": "masque",
@@ -268,7 +282,8 @@
       "mtu": 1280,
       "scanner": {
         "enabled": false
-      }
+      },
+      "use_ipv6": true
     },
     {
       "type": "masque",
@@ -286,7 +301,8 @@
       "mtu": 1280,
       "scanner": {
         "enabled": false
-      }
+      },
+      "use_ipv6": true
     }
   ],
   "endpoints": [
