@@ -1,6 +1,7 @@
-anytls://ba8ae6ca-a28d-422d-8887-251c132f6f6d@noded13.gykisjdcth.top:10022?sni=noded13.gykisjdcth.top&security=tls#01-anytls-2.29Mbps
-anytls://ba8ae6ca-a28d-422d-8887-251c132f6f6d@noded13.gykisjdcth.top:10022?insecure=1&sni=noded13.gykisjdcth.top&security=tls#02-anytls-2.12Mbps
-anytls://c04f2d81-255f-454f-a27e-d5e671b9a807@noded14.gykisjdcth.top:10022?sni=noded14.gykisjdcth.top&security=tls#03-anytls-1.96Mbps
+hysteria2://547eb137d73a48eaadd08b63bd11409f@piproot.awsclod.ir:40128?alpn=h3&sni=piproot.awsclod.ir&obfs=salamander&obfs-password=bhrgy4pmsxl5mrxs#01-hysteria2-5.58Mbps
+anytls://ba8ae6ca-a28d-422d-8887-251c132f6f6d@noded13.gykisjdcth.top:10022?sni=noded13.gykisjdcth.top&security=tls#Previous-01-anytls-2.29Mbps
+anytls://ba8ae6ca-a28d-422d-8887-251c132f6f6d@noded13.gykisjdcth.top:10022?insecure=1&sni=noded13.gykisjdcth.top&security=tls#Previous-02-anytls-2.12Mbps
+anytls://c04f2d81-255f-454f-a27e-d5e671b9a807@noded14.gykisjdcth.top:10022?sni=noded14.gykisjdcth.top&security=tls#Previous-03-anytls-1.96Mbps
 anytls://06def026-5c0e-4161-b983-54c1d700964b@taiji.lol:51299?insecure=1&alpn=h2%2Chttp%2F1.1&sni=taiji.lol&security=tls#Previous-02-anytls-1.43Mbps
 anytls://1aec6745-e793-4326-9b0a-486175a8adb8@taiji.lol:11987?insecure=1&alpn=h2%2Chttp%2F1.1&sni=taiji.lol&security=tls#Previous-03-anytls-1.32Mbps
 anytls://06def026-5c0e-4161-b983-54c1d700964b@taiji.lol:27456?insecure=1&alpn=h2&sni=taiji.lol&security=tls#Previous-04-anytls-1.00Mbps
