@@ -1,4 +1,7 @@
-hysteria2://547eb137d73a48eaadd08b63bd11409f@piproot.awsclod.ir:40128?alpn=h3&sni=piproot.awsclod.ir&obfs=salamander&obfs-password=bhrgy4pmsxl5mrxs#01-hysteria2-5.58Mbps
+hysteria2://111bde9d-b7b7-47e1-9993-468ad2ead280@patch.8ipgames.net:7444?sni=patch.8ipgames.net&obfs=salamander&obfs-password=3bf51800d859f51a391c6762ad4142ba04810a95c767a113#01-hysteria2-3.45Mbps
+anytls://f3153267-c42e-44fc-ae94-b625701af006@177.2.20.245:35754?insecure=1&sni=177.2.20.245&security=tls#02-anytls-2.21Mbps
+anytls://f3153267-c42e-44fc-ae94-b625701af006@177.2.20.245:35754?insecure=1&sni=www.lamer.com&security=tls#03-anytls-1.93Mbps
+hysteria2://547eb137d73a48eaadd08b63bd11409f@piproot.awsclod.ir:40128?alpn=h3&sni=piproot.awsclod.ir&obfs=salamander&obfs-password=bhrgy4pmsxl5mrxs#Previous-01-hysteria2-5.58Mbps
 anytls://ba8ae6ca-a28d-422d-8887-251c132f6f6d@noded13.gykisjdcth.top:10022?sni=noded13.gykisjdcth.top&security=tls#Previous-01-anytls-2.29Mbps
 anytls://ba8ae6ca-a28d-422d-8887-251c132f6f6d@noded13.gykisjdcth.top:10022?insecure=1&sni=noded13.gykisjdcth.top&security=tls#Previous-02-anytls-2.12Mbps
 anytls://c04f2d81-255f-454f-a27e-d5e671b9a807@noded14.gykisjdcth.top:10022?sni=noded14.gykisjdcth.top&security=tls#Previous-03-anytls-1.96Mbps
