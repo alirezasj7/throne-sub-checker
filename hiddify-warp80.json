@@ -1,0 +1,2636 @@
+{
+  "endpoints": [
+    {
+      "type": "warp",
+      "tag": "Outer-WARP-FI-YouTube",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "www.chess.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.2/32",
+        "ports": 8443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-FI-YouTube",
+      "detour": "Outer-WARP-FI-YouTube",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "rotate_ports": false,
+      "nat64": {
+        "mode": "only",
+        "countries": "FI"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Outer-WARP-NL-YouTube",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "www.chess.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.2/32",
+        "ports": 8443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-NL-YouTube",
+      "detour": "Outer-WARP-NL-YouTube",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "rotate_ports": false,
+      "nat64": {
+        "mode": "only",
+        "countries": "NL"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Outer-WARP-GB-YouTube",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "www.chess.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.2/32",
+        "ports": 8443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-GB-YouTube",
+      "detour": "Outer-WARP-GB-YouTube",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "rotate_ports": false,
+      "nat64": {
+        "mode": "only",
+        "countries": "GB"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Outer-WARP-US-YouTube",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "www.chess.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.2/32",
+        "ports": 8443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-US-YouTube",
+      "detour": "Outer-WARP-US-YouTube",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "rotate_ports": false,
+      "nat64": {
+        "mode": "only",
+        "countries": "US"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Outer-WARP-FI-198.2-443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "www.chess.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.2/32",
+        "ports": 443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-FI-198.2-443",
+      "detour": "Outer-WARP-FI-198.2-443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "rotate_ports": false,
+      "nat64": {
+        "mode": "only",
+        "countries": "FI"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Outer-WARP-FI-198.2-8095",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "www.chess.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.2/32",
+        "ports": 8095,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-FI-198.2-8095",
+      "detour": "Outer-WARP-FI-198.2-8095",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "rotate_ports": false,
+      "nat64": {
+        "mode": "only",
+        "countries": "FI"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Outer-WARP-FI-198.2-4443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "www.chess.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.2/32",
+        "ports": 4443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-FI-198.2-4443",
+      "detour": "Outer-WARP-FI-198.2-4443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "rotate_ports": false,
+      "nat64": {
+        "mode": "only",
+        "countries": "FI"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Outer-WARP-FI-198.2-8443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "www.chess.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.2/32",
+        "ports": 8443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-FI-198.2-8443",
+      "detour": "Outer-WARP-FI-198.2-8443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "rotate_ports": false,
+      "nat64": {
+        "mode": "only",
+        "countries": "FI"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Outer-WARP-FI-199.1-443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "www.chess.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.1/32",
+        "ports": 443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-FI-199.1-443",
+      "detour": "Outer-WARP-FI-199.1-443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "rotate_ports": false,
+      "nat64": {
+        "mode": "only",
+        "countries": "FI"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Outer-WARP-FI-199.1-8095",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "www.chess.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.1/32",
+        "ports": 8095,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-FI-199.1-8095",
+      "detour": "Outer-WARP-FI-199.1-8095",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "rotate_ports": false,
+      "nat64": {
+        "mode": "only",
+        "countries": "FI"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Outer-WARP-FI-199.1-4443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "www.chess.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.1/32",
+        "ports": 4443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-FI-199.1-4443",
+      "detour": "Outer-WARP-FI-199.1-4443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "rotate_ports": false,
+      "nat64": {
+        "mode": "only",
+        "countries": "FI"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Outer-WARP-FI-199.1-8443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "www.chess.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.1/32",
+        "ports": 8443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-FI-199.1-8443",
+      "detour": "Outer-WARP-FI-199.1-8443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "rotate_ports": false,
+      "nat64": {
+        "mode": "only",
+        "countries": "FI"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Outer-WARP-FI-199.2-443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "www.chess.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.2/32",
+        "ports": 443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-FI-199.2-443",
+      "detour": "Outer-WARP-FI-199.2-443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "rotate_ports": false,
+      "nat64": {
+        "mode": "only",
+        "countries": "FI"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Outer-WARP-FI-199.2-8095",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "www.chess.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.2/32",
+        "ports": 8095,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-FI-199.2-8095",
+      "detour": "Outer-WARP-FI-199.2-8095",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "rotate_ports": false,
+      "nat64": {
+        "mode": "only",
+        "countries": "FI"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Outer-WARP-FI-199.2-4443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "www.chess.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.2/32",
+        "ports": 4443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-FI-199.2-4443",
+      "detour": "Outer-WARP-FI-199.2-4443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "rotate_ports": false,
+      "nat64": {
+        "mode": "only",
+        "countries": "FI"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Outer-WARP-FI-198.1-443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "www.chess.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.1/32",
+        "ports": 443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-FI-198.1-443",
+      "detour": "Outer-WARP-FI-198.1-443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "rotate_ports": false,
+      "nat64": {
+        "mode": "only",
+        "countries": "FI"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Outer-WARP-FI-198.1-8095",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "www.chess.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.1/32",
+        "ports": 8095,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-FI-198.1-8095",
+      "detour": "Outer-WARP-FI-198.1-8095",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "rotate_ports": false,
+      "nat64": {
+        "mode": "only",
+        "countries": "FI"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Outer-WARP-FI-198.1-4443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "www.chess.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.1/32",
+        "ports": 4443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-FI-198.1-4443",
+      "detour": "Outer-WARP-FI-198.1-4443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "rotate_ports": false,
+      "nat64": {
+        "mode": "only",
+        "countries": "FI"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Outer-WARP-FI-198.1-8443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "www.chess.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.1/32",
+        "ports": 8443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-FI-198.1-8443",
+      "detour": "Outer-WARP-FI-198.1-8443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "rotate_ports": false,
+      "nat64": {
+        "mode": "only",
+        "countries": "FI"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-Chess-H3-8443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "www.chess.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.2/32",
+        "ports": 8443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-H3-198.2-443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.2/32",
+        "ports": 443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-H3-199.1-443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.1/32",
+        "ports": 443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-H3-199.2-443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.2/32",
+        "ports": 443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-H3-198.1-443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.1/32",
+        "ports": 443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-H3-199.1-8095",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.1/32",
+        "ports": 8095,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-H3-198.1-8095",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.1/32",
+        "ports": 8095,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-H3-199.2-8095",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.2/32",
+        "ports": 8095,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-H3-198.2-8095",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.2/32",
+        "ports": 8095,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-H3-198.2-4443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.2/32",
+        "ports": 4443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-H3-199.1-4443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.1/32",
+        "ports": 4443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-H3-199.2-4443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.2/32",
+        "ports": 4443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-H3-198.1-4443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.1/32",
+        "ports": 4443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-H3-199.1-8443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.1/32",
+        "ports": 8443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-H3-198.1-8443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.1/32",
+        "ports": 8443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-H3-198.2-8443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.2/32",
+        "ports": 8443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-H3-199.2-8443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "stun",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.2/32",
+        "ports": 8443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "H2-v4-balanced-chatgpt.com",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "search_noise": true,
+        "cidrs": "162.159.198.0/23"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "H2-v4-balanced-www.chatgpt.com",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "www.chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "search_noise": true,
+        "cidrs": "162.159.198.0/23"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "H2-v6-balanced-chatgpt.com",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "search_noise": true,
+        "cidrs": "2606:4700:103::/126"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "H2-v6-balanced-www.chatgpt.com",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "www.chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "search_noise": true,
+        "cidrs": "2606:4700:103::/126"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "H2-v4-ironclad-chatgpt.com",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "search_noise": true,
+        "cidrs": "162.159.198.0/23"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "H2-v4-ironclad-www.chatgpt.com",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "www.chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "search_noise": true,
+        "cidrs": "162.159.198.0/23"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "H2-v6-ironclad-chatgpt.com",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "search_noise": true,
+        "cidrs": "2606:4700:103::/126"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "H2-v6-ironclad-www.chatgpt.com",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "www.chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "search_noise": true,
+        "cidrs": "2606:4700:103::/126"
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H3-198.2-443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "off",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.2/32",
+        "ports": 443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H3-199.1-443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "off",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.1/32",
+        "ports": 443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H3-198.1-443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "off",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.1/32",
+        "ports": 443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H3-199.2-443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "off",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.2/32",
+        "ports": 443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H3-198.2-8095",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "off",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.2/32",
+        "ports": 8095,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H3-199.1-8095",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "off",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.1/32",
+        "ports": 8095,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H3-198.1-8095",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "off",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.1/32",
+        "ports": 8095,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H3-199.2-8095",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "off",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.2/32",
+        "ports": 8095,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H3-198.2-4443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "off",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.2/32",
+        "ports": 4443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H3-199.1-4443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "off",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.1/32",
+        "ports": 4443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H3-198.1-4443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "off",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.1/32",
+        "ports": 4443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H3-199.2-4443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "off",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.2/32",
+        "ports": 4443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H3-198.2-8443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "off",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.2/32",
+        "ports": 8443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H3-199.1-8443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "off",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.1/32",
+        "ports": 8443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H3-198.1-8443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "off",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.1/32",
+        "ports": 8443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H3-199.2-8443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h3",
+        "server_name": "chatgpt.com",
+        "opener": "off",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.2/32",
+        "ports": 8443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H2-198.2-443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.2/32",
+        "ports": 443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H2-199.1-443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.1/32",
+        "ports": 443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H2-198.1-443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.1/32",
+        "ports": 443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H2-199.2-443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.2/32",
+        "ports": 443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H2-198.2-8095",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.2/32",
+        "ports": 8095,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H2-199.1-8095",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.1/32",
+        "ports": 8095,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H2-198.1-8095",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.1/32",
+        "ports": 8095,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H2-199.2-8095",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.2/32",
+        "ports": 8095,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H2-198.2-4443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.2/32",
+        "ports": 4443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H2-199.1-4443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.1/32",
+        "ports": 4443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H2-198.1-4443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.1/32",
+        "ports": 4443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H2-199.2-4443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.2/32",
+        "ports": 4443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H2-198.2-8443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.2/32",
+        "ports": 8443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H2-199.1-8443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.1/32",
+        "ports": 8443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H2-198.1-8443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.198.1/32",
+        "ports": 8443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "Direct-H2-199.2-8443",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "masque",
+      "masque": {
+        "enabled": true,
+        "vhttp": "h2",
+        "server_name": "chatgpt.com",
+        "data_check": {
+          "enabled": true
+        }
+      },
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.199.2/32",
+        "ports": 8443,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-WG-1",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.192.1/32",
+        "ports": 4500,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-WG-2",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "162.159.195.1/32",
+        "ports": 2408,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-WG-3",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "188.114.96.5/32",
+        "ports": 903,
+        "search_noise": true
+      }
+    },
+    {
+      "type": "warp",
+      "tag": "WARP-WG-4",
+      "server": "",
+      "noise": {
+        "fake_packet": {
+          "count": "",
+          "size": "",
+          "delay": ""
+        }
+      },
+      "mode": "wg",
+      "mtu": 1280,
+      "scanner": {
+        "enabled": true,
+        "cidrs": "188.114.97.3/32",
+        "ports": 4500,
+        "search_noise": true
+      }
+    }
+  ]
+}
