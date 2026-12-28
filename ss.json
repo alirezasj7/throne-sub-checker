@@ -2,27 +2,11 @@
   "outbounds": [
     {
       "type": "shadowsocks",
-      "server": "18.195.126.1",
-      "server_port": 443,
-      "method": "2022-blake3-chacha20-poly1305",
-      "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+      "server": "158.247.216.148",
+      "server_port": 50066,
+      "method": "aes-256-gcm",
+      "password": "pYZ0ZzFviAsg4Yq2aRuN",
       "tag": "SS-01"
-    },
-    {
-      "type": "shadowsocks",
-      "server": "3.64.165.40",
-      "server_port": 443,
-      "method": "2022-blake3-chacha20-poly1305",
-      "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
-      "tag": "SS-02"
-    },
-    {
-      "type": "shadowsocks",
-      "server": "3.127.135.233",
-      "server_port": 443,
-      "method": "2022-blake3-chacha20-poly1305",
-      "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
-      "tag": "SS-03"
     }
   ]
 }
